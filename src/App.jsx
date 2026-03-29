@@ -1,5 +1,16 @@
-import React from "react";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { getUserMe } from "@/store/auth/auth.service";
+import AppRoutes from "./routes/AppRoutes";
 
-export default function App() {
-  return <div>App</div>;
+function App() {
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(getUserMe());
+  }, [dispatch]);
+
+  return <AppRoutes />;
 }
+
+export default App;
