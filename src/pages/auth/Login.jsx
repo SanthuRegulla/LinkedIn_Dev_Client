@@ -29,16 +29,16 @@ export default function Login() {
     e.preventDefault();
 
     try {
-      const action = isRegister ? registerUser : loginUser;
-
-      const payload = isRegister
-        ? form
-        : {
+      if (isRegister) {
+        await dispatch(registerUser(form)).unwrap();
+      } else {
+        await dispatch(
+          loginUser({
             email: form.email,
             password: form.password,
-          };
-
-      await dispatch(action(payload)).unwrap();
+          }),
+        ).unwrap();
+      }
 
       navigate("/home");
     } catch (err) {
